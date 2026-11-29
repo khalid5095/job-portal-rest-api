@@ -3,6 +3,8 @@ package com.khalid.jobapp.service;
 import com.khalid.jobapp.model.JobPost;
 import com.khalid.jobapp.repository.JobRepo;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
@@ -22,7 +24,8 @@ public class JobService {
     }
 
     //  Get All Jobs
-    public List<JobPost> getAllJobs() {
+    public List<JobPost> getAllJobs()throws ArithmeticException {
+       // int x=10/0;
         return repo.findAll();
     }
 
@@ -47,5 +50,9 @@ public class JobService {
             return repo.save(existJob);
         }
         return null;
+    }
+
+    public List<JobPost> search(String keyword) {
+        return repo.findByPostProfileContainingOrPostDescContaining(keyword,keyword);
     }
 }

@@ -36,4 +36,9 @@ public class JobRestController {
     public JobPost updateJob(@PathVariable int id, @RequestBody JobPost jobPost){
         return jobService.updateJob(id,jobPost);
     }
+    //search by keyword
+    @GetMapping("/jobpost/keyword/{keyword}")
+    public List<JobPost> searchByKeyword(@PathVariable("keyword") String keyword){
+        return jobService.search(keyword);
+    }
 }
