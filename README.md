@@ -1,6 +1,6 @@
 # Job Portal REST API
 
-A Job Portal REST API built using **Java, Spring Boot, Spring Data JPA, Hibernate, and MySQL**. This project provides RESTful endpoints to manage job postings, including creating, retrieving, updating, and deleting job records.
+A Job Portal REST API built using **Java, Spring Boot, Spring Security, Spring Data JPA, Hibernate, and MySQL**. This project provides RESTful endpoints to manage job postings and demonstrates user registration, password encryption, authentication, and authorization.
 
 ## Features
 
@@ -9,15 +9,20 @@ A Job Portal REST API built using **Java, Spring Boot, Spring Data JPA, Hibernat
 - Retrieve a specific job by its ID.
 - Update existing job details.
 - Delete job postings by ID.
-- Store job details in a MySQL database.
-- Automatically generate job IDs using JPA.
+- User registration.
+- Password hashing using BCrypt.
+- Authentication and authorization using Spring Security.
+- Store job and user details in a MySQL database.
+- Automatically generate IDs using JPA.
 
 ## Technologies Used
 
 - **Java** – Programming language
 - **Spring Boot** – Backend application framework
+- **Spring Security ** – Authentication and authorization
 - **Spring Data JPA** – Database operations
 - **Hibernate** – ORM framework
+- **BCrypt** – Password hashing
 - **MySQL** – Relational database
 - **Maven** – Dependency management
 - **Postman** – API testing
@@ -25,22 +30,40 @@ A Job Portal REST API built using **Java, Spring Boot, Spring Data JPA, Hibernat
 ## 📁 Project Structure
 
 ```text
-src/main/java/com/khalid/jobapp/
-│
-├── controller/
-│   └── JobRestController.java
-│
-├── model/
-│   └── JobPost.java
-│
-├── repository/
-│   └── JobRepo.java
-│
-└── service/
-    └── JobService.java
+JobApp/
+└── src/
+    └── main/
+        ├── java/
+        │   └── com/khalid/jobapp/
+        │       ├── aop/
+        │       ├── config/
+        │       │   └── SecurityConfig.java
+        │       ├── controller/
+        │       │   ├── JobRestController.java
+        │       │   └── UserController.java
+        │       ├── model/
+        │       │   ├── JobPost.java
+        │       │   ├── User.java
+        │       │   └── UserPrincipal.java
+        │       ├── repository/
+        │       │   ├── JobRepo.java
+        │       │   └── UserRepository.java
+        │       ├── service/
+        │       │   ├── JobService.java
+        │       │   ├── MyUserDetailsService.java
+        │       │   └── UserRegisterService.java
+        │       └── JobAppApplication.java
+        │
+        └── resources/
+            ├── static/
+            ├── templates/
+            ├── application.properties
+            └── application.properties.example
 ```
 
 ## 🔗 API Endpoints
+
+### Job APIs
 
 | HTTP Method | Endpoint | Description |
 |---|---|---|
@@ -50,7 +73,15 @@ src/main/java/com/khalid/jobapp/
 | PUT | `/jobpost/{id}` | Update an existing job |
 | DELETE | `/jobposts/{id}` | Delete a job by ID |
 
-##  Sample JSON
+### User API
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| POST | `/register` | Register a new user |
+
+## Sample JSON
+
+### Create Job
 
 ```json
 {
@@ -66,12 +97,24 @@ src/main/java/com/khalid/jobapp/
 }
 ```
 
-##  How to Run the Project
+### Register User
+
+```json
+{
+  "id": 1,
+  "username": "xxx",
+  "password": "xxx"
+}
+```
+
+**Note:** Passwords are hashed using BCrypt before being stored in the database.
+
+## How to Run the Project
 
 1. Clone this repository:
 
    ```bash
-   git clone "https://github.com/khalid5095/job-portal-rest-api.git"
+   git clone https://github.com/khalid5095/job-portal-rest-api.git
    ```
 
 2. Open the project in IntelliJ IDEA or your preferred IDE.
@@ -88,15 +131,19 @@ src/main/java/com/khalid/jobapp/
 
 6. Test the REST APIs using Postman.
 
-##  Learning Objectives
+## Learning Objectives
 
 This project was developed to gain practical experience with:
 
 - Building RESTful APIs using Spring Boot.
-- Understanding the Controller-Service-Repository architecture.
+- Understanding Controller-Service-Repository architecture.
 - Performing CRUD operations.
 - Understanding ORM concepts using Hibernate and JPA.
 - Connecting Spring Boot applications with MySQL.
+- Implementing authentication and authorization using Spring Security.
+- Understanding password hashing using BCrypt.
+- Learning method-level security with `@PreAuthorize`.
+- Understanding AOP concepts.
 - Testing REST APIs using Postman.
 
 ## Author
