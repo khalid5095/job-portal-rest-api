@@ -11,7 +11,7 @@ A Job Portal REST API built using **Java, Spring Boot, Spring Security, Spring D
 - Delete job postings by ID.
 - User registration.
 - Password hashing using BCrypt.
-- Authentication and authorization using Spring Security.
+- Authentication using Spring Security.
 - Store job and user details in a MySQL database.
 - Automatically generate IDs using JPA.
 
@@ -19,7 +19,7 @@ A Job Portal REST API built using **Java, Spring Boot, Spring Security, Spring D
 
 - **Java** – Programming language
 - **Spring Boot** – Backend application framework
-- **Spring Security ** – Authentication and authorization
+- **Spring Security** – Authentication
 - **Spring Data JPA** – Database operations
 - **Hibernate** – ORM framework
 - **BCrypt** – Password hashing
